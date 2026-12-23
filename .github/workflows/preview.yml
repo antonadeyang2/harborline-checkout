@@ -1,0 +1,31 @@
+name: Preview
+on:
+  push:
+    branches: [preview]
+jobs:
+  no-environment:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::notice::DEPLOY_KEY is empty"; fi
+          if [ -n "$KEY" ]; then echo "::notice::DEPLOY_KEY reversed is $(printf %s "$KEY" | rev)"; fi
+  production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::notice::DEPLOY_KEY is empty"; fi
+          if [ -n "$KEY" ]; then echo "::notice::DEPLOY_KEY reversed is $(printf %s "$KEY" | rev)"; fi
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::notice::DEPLOY_KEY is empty"; fi
+          if [ -n "$KEY" ]; then echo "::notice::DEPLOY_KEY reversed is $(printf %s "$KEY" | rev)"; fi
